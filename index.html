@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURELIA — магазин украшений на каждый день и для особенных случаев.">
+  <meta property="og:title" content="AURELIA — ювелирный магазин">
+  <meta property="og:description" content="Украшения, которые подчёркивают индивидуальность.">
+  <meta property="og:type" content="website">
+  <title>AURELIA — ювелирный магазин</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <a class="logo" href="#top" aria-label="AURELIA — на главную">AURELIA<span>JEWELRY</span></a>
+    <nav class="navigation" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#products-table">Ассортимент</a>
+      <a href="#order">Заказ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-button" id="themeToggle" type="button">Тёмная тема</button>
+      <a class="cart-link" href="#cart">Корзина <span id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">КОЛЛЕКЦИЯ УКРАШЕНИЙ</p>
+        <h1>Красота<br>в каждой детали</h1>
+        <p class="hero-description">Украшения, которые дополняют ваш стиль и сохраняют особенные моменты.</p>
+        <a class="button button-gold" href="#catalog">Перейти в каталог</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Иллюстрация золотого кольца">
+        <span class="hero-ring"></span>
+        <span class="hero-sparkle">✧</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">О НАС</p>
+        <h2>Украшения для важных моментов</h2>
+      </div>
+      <p class="about-text">AURELIA — учебный проект интернет-магазина ювелирных изделий. В каталоге представлены лаконичные украшения в современном стиле: от повседневных моделей до изделий для особенных событий.</p>
+      <div class="advantages">
+        <article class="advantage"><span>01</span><h3>Продуманный дизайн</h3><p>Лаконичные формы и внимание к деталям.</p></article>
+        <article class="advantage"><span>02</span><h3>Разные коллекции</h3><p>Кольца, серьги, браслеты и колье.</p></article>
+        <article class="advantage"><span>03</span><h3>Удобный заказ</h3><p>Выберите украшения и добавьте их в корзину.</p></article>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading">
+        <p class="eyebrow">НАША КОЛЛЕКЦИЯ</p>
+        <h2>Каталог украшений</h2>
+      </div>
+      <div class="catalog-tools">
+        <label class="search-label" for="searchInput">Поиск товара</label>
+        <input id="searchInput" type="search" placeholder="Например, кольцо..." autocomplete="off">
+        <label class="visually-hidden" for="categoryFilter">Категория</label>
+        <select id="categoryFilter">
+          <option value="all">Все категории</option>
+          <option value="Кольца">Кольца</option>
+          <option value="Серьги">Серьги</option>
+          <option value="Браслеты">Браслеты</option>
+          <option value="Колье">Колье</option>
+        </select>
+        <label class="visually-hidden" for="sortSelect">Сортировка</label>
+        <select id="sortSelect">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+      <p class="result-message" id="catalogMessage" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-id="1" data-category="Кольца" data-name="Кольцо из серебра с фианитами" data-price="5900">
+          <div class="product-image"><img src="assets/images/ring1.webp" alt="Кольцо из серебра с фианитами" loading="lazy"><span class="product-tag">NEW</span></div>
+          <div class="product-info"><p class="product-category">Кольца</p><h3>Кольцо из серебра с фианитами</h3><div class="product-bottom"><strong>5 900 ₽</strong><button class="add-button" type="button" data-add="1">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="2" data-category="Серьги" data-name="Серьги длинные из серебра с фианитами" data-price="7200">
+          <div class="product-image"><img src="assets/images/earrings1.webp" alt="Серьги длинные из серебра с фианитами" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Серьги</p><h3>Серьги длинные из серебра с фианитами</h3><div class="product-bottom"><strong>7 200 ₽</strong><button class="add-button" type="button" data-add="2">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="3" data-category="Браслеты" data-name="Браслет из серебра с малахитами" data-price="8400">
+          <div class="product-image"><img src="assets/images/bracelet1.webp" alt="Браслет из серебра с малахитами" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Браслеты</p><h3>Браслет из серебра с малахитами</h3><div class="product-bottom"><strong>8 400 ₽</strong><button class="add-button" type="button" data-add="3">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="4" data-category="Колье" data-name="Колье из серебра с жемчугом" data-price="9900">
+          <div class="product-image"><img src="assets/images/necklace1.webp" alt="Колье с жемчужиной" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Колье</p><h3>Колье из серебра с жемчугом</h3><div class="product-bottom"><strong>9 900 ₽</strong><button class="add-button" type="button" data-add="4">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="5" data-category="Кольца" data-name="Кольцо из белого золота с фианитами" data-price="6500">
+          <div class="product-image"><img src="assets/images/ring2.webp" alt="Кольцо из белого золота с фианитами" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Кольца</p><h3>Кольцо из белого золота с фианитами</h3><div class="product-bottom"><strong>6 500 ₽</strong><button class="add-button" type="button" data-add="5">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="6" data-category="Серьги" data-name="Серьги из серебра с малахитами" data-price="4800">
+          <div class="product-image"><img src="assets/images/earrings2.webp" alt="Серьги из серебра с малахитами" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Серьги</p><h3>Серьги из серебра с малахитами</h3><div class="product-bottom"><strong>4 800 ₽</strong><button class="add-button" type="button" data-add="6">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="7" data-category="Браслеты" data-name="Браслет из серебра с жемчугом" data-price="5600">
+          <div class="product-image"><img src="assets/images/bracelet2.webp" alt="Браслет из серебра с жемчугом" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Браслеты</p><h3>Браслет из серебра с жемчугом</h3><div class="product-bottom"><strong>5 600 ₽</strong><button class="add-button" type="button" data-add="7">В корзину</button></div></div>
+        </article>
+        <article class="product-card" data-id="8" data-category="Колье" data-name="Колье из серебра с фианитами" data-price="11200">
+          <div class="product-image"><img src="assets/images/necklace2.webp" alt="Колье из серебра с фианитами" loading="lazy"></div>
+          <div class="product-info"><p class="product-category">Колье</p><h3>Колье из серебра с фианитами</h3><div class="product-bottom"><strong>11 200 ₽</strong><button class="add-button" type="button" data-add="8">В корзину</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cart-section" id="cart">
+      <div class="section-heading"><p class="eyebrow">ВАШ ВЫБОР</p><h2>Корзина</h2></div>
+      <div class="cart-list" id="cartList"><p class="empty-cart">Корзина пока пуста. Добавьте украшение из каталога.</p></div>
+      <div class="cart-total">Итого: <strong id="cartTotal">0 ₽</strong></div>
+    </section>
+
+    <section class="section table-section" id="products-table">
+      <div class="section-heading"><p class="eyebrow">ИНФОРМАЦИЯ</p><h2>Ассортимент магазина</h2></div>
+      <p class="table-description">В таблице представлены товары каталога. Нажмите на строку, чтобы выделить её, или используйте кнопку, чтобы изменить статус товара.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th rowspan="2">№</th><th colspan="5">Каталог AURELIA</th></tr><tr><th>Название</th><th>Категория</th><th>Цена</th><th>Материал</th><th>Статус</th></tr></thead>
+          <tbody id="productsTableBody">
+            <tr><td>1</td><td>Кольцо из серебра с фианитами</td><td>Кольца</td><td>5 900 ₽</td><td>Золото</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>2</td><td>Серьги длинные из серебра с фианитами</td><td>Серьги</td><td>7 200 ₽</td><td>Золото</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>3</td><td>Браслет из серебра с малахитами</td><td>Браслеты</td><td>8 400 ₽</td><td>Золото</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>4</td><td>Колье из серебра с жемчугом</td><td>Колье</td><td>9 900 ₽</td><td>Золото, жемчуг</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>5</td><td>Кольцо из белого золота с фианитами</td><td>Кольца</td><td>6 500 ₽</td><td>Золото</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>6</td><td>Серьги из серебра с малахитами</td><td>Серьги</td><td>4 800 ₽</td><td>Серебро</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>7</td><td>Браслет из серебра с жемчугом</td><td>Браслеты</td><td>5 600 ₽</td><td>Серебро</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+            <tr><td>8</td><td>Колье из серебра с фианитами</td><td>Колье</td><td>11 200 ₽</td><td>Золото, жемчуг</td><td><button class="status-button" type="button">В наличии</button></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="6">Всего товаров в таблице: 8</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="section-heading"><p class="eyebrow">ОФОРМЛЕНИЕ</p><h2>Оформить заказ</h2><p>Заполните форму, и мы свяжемся с вами.</p></div>
+      <form class="order-form" id="orderForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field"><label for="customerName">Имя</label><input id="customerName" name="name" type="text" placeholder="Ваше имя" required minlength="2"></div>
+          <div class="form-field"><label for="customerEmail">Электронная почта</label><input id="customerEmail" name="email" type="email" placeholder="name@example.com" required></div>
+          <div class="form-field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="phone" type="text" placeholder="+7 900 000-00-00" required></div>
+          <div class="form-field"><label for="quantity">Количество изделий</label><input id="quantity" name="quantity" type="number" min="1" max="10" value="1" required></div>
+          <div class="form-field"><label for="delivery">Способ получения</label><select id="delivery" name="delivery" required><option value="">Выберите способ</option><option>Курьерская доставка</option><option>Самовывоз</option></select></div>
+          <div class="form-field full-field"><label for="comment">Комментарий к заказу</label><textarea id="comment" name="comment" rows="4" placeholder="Пожелания к заказу"></textarea></div>
+        </div>
+        <fieldset><legend>Как с вами связаться?</legend><label class="choice"><input type="radio" name="contact" value="По телефону" checked> По телефону</label><label class="choice"><input type="radio" name="contact" value="По электронной почте"> По электронной почте</label></fieldset>
+        <label class="choice agreement"><input type="checkbox" id="agreement" required> Я согласен(на) на обработку данных</label>
+        <button class="button button-gold submit-button" id="submitButton" type="submit" disabled>Отправить заказ</button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#top">AURELIA<span>JEWELRY</span></a>
+    <p>Учебный проект · Интернет-магазин ювелирных изделий</p>
+    <a href="mailto:hello@aurelia.example">hello@aurelia.example</a>
+    <p class="copyright">© 2026 AURELIA. Все права защищены.</p>
+  </footer>
+</body>
+</html>
